@@ -1,0 +1,6 @@
+{
+  "name": "MATH 461 Spatial ML Atelier",
+  "description": "Interactive Machine Learning observatory featuring 4D/3D geometric visualizations, live client-side solvers, 19 syllabus modules, and a 32-question mastery assessment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

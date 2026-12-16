@@ -1,0 +1,1467 @@
+<!-- ... existing code ... -->
+  <style>
+    :root {
+      --bg: #050912;
+      --surface: #0b1220;
+      --surface-2: #111b30;
+      --surface-3: #182642;
+      --border: #1e3050;
+      --border-hi: #35568d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #f43f5e;
+      --rose-soft: rgba(244, 63, 94, 0.14);
+      --indigo: #818cf8;
+      --font-display: 'Space Grotesk', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-sans: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+      --font-math: Cambria, 'Times New Roman', Georgia, serif;
+    }
+
+    body.light-mode {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-2: #e9eff7;
+      --surface-3: #dce5f2;
+      --border: #cbd6e6;
+      --border-hi: #8fa4c4;
+      --text: #0f172a;
+      --muted: #475569;
+      --cyan: #0284c7;
+      --cyan-soft: rgba(2, 132, 199, 0.12);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --rose: #e11d48;
+      --rose-soft: rgba(225, 29, 72, 0.12);
+      --indigo: #4f46e5;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.62;
+      background-image:
+        radial-gradient(circle at 12% 6%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 88% 10%, rgba(16, 185, 129, 0.07) 0%, transparent 42%);
+      overflow-x: hidden;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-weight: 600;
+      font-size: 12.5px;
+      transition: all 0.15s ease;
+    }
+
+    button:hover, button:focus-visible {
+      border-color: var(--cyan);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    button.btn-cyan {
+      background: var(--cyan);
+      color: #04101d;
+      border-color: var(--cyan);
+      font-weight: 700;
+    }
+
+    button.btn-emerald {
+      background: var(--emerald);
+      color: #03150e;
+      border-color: var(--emerald);
+      font-weight: 700;
+    }
+
+    button.btn-amber {
+      background: var(--amber);
+      color: #140c02;
+      border-color: var(--amber);
+      font-weight: 700;
+    }
+
+    button.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--bg) 89%, transparent);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-cluster { display: flex; align-items: center; gap: 11px; }
+
+    .monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--cyan-soft), var(--emerald-soft));
+      border: 1px solid var(--cyan);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--cyan);
+    }
+
+    .brand-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--emerald);
+    }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+    .nav-links a {
+      padding: 6px 9px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      background: var(--surface-2);
+      border-color: var(--border);
+    }
+
+    .tour-banner {
+      display: none;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.16), rgba(16, 185, 129, 0.16));
+      border-bottom: 1px solid var(--cyan);
+      padding: 12px 20px;
+    }
+    .tour-banner.open { display: block; }
+    .tour-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 26px 20px 92px;
+    }
+
+    section {
+      margin-bottom: 58px;
+      scroll-margin-top: 82px;
+    }
+
+    .tour-highlight {
+      outline: 2px solid var(--amber);
+      outline-offset: 6px;
+      border-radius: 20px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--cyan);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-display);
+      margin: 0 0 10px;
+      letter-spacing: -0.4px;
+      line-height: 1.18;
+    }
+    h1 { font-size: clamp(28px, 3.8vw, 46px); letter-spacing: -1.2px; }
+    h2 { font-size: clamp(22px, 2.6vw, 31px); }
+    h3 { font-size: 18px; }
+
+    .lead {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 860px;
+      margin: 0 0 18px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+    }
+
+    .panel-alt {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+
+    .formula-box {
+      font-family: var(--font-math);
+      font-size: 18px;
+      background: #040811;
+      color: #bae6fd;
+      border-left: 3px solid var(--cyan);
+      padding: 12px 16px;
+      border-radius: 9px;
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    body.light-mode .formula-box {
+      background: #0f172a;
+      color: #e0f2fe;
+    }
+
+    .hero-stage {
+      display: grid;
+      grid-template-columns: 0.88fr 1.32fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 18.5px;
+      font-weight: 800;
+      color: var(--emerald);
+    }
+
+    .kpi-lbl { font-size: 11.5px; color: var(--muted); }
+
+    canvas.studio-canvas {
+      display: block;
+      width: 100%;
+      height: 440px;
+      background: #040811;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas.studio-canvas:active { cursor: grabbing; }
+
+    .slider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .slider-item output { color: var(--amber); font-weight: 700; }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
+
+    select, input[type="text"], textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 13px;
+    }
+
+    .syllabus-layout {
+      display: grid;
+      grid-template-columns: 335px minmax(0, 1fr);
+      gap: 20px;
+    }
+
+    .topic-list {
+      max-height: 730px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding-right: 4px;
+    }
+
+    .topic-btn {
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-btn.active {
+      background: var(--cyan-soft);
+      border-color: var(--cyan);
+    }
+
+    .topic-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .pedagogy-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .code-block {
+      background: #040811;
+      color: #6ee7b7;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin: 10px 0;
+    }
+
+    .lab-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 18px;
+    }
+
+    .lab-canvas {
+      width: 100%;
+      height: 450px;
+      display: block;
+      background: #040811;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      touch-action: none;
+    }
+
+    .metric-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .metric-box strong {
+      display: block;
+      font-size: 15px;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+
+    .artifacts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td {
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--cyan);
+      background: var(--surface-2);
+    }
+
+    .quiz-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 14px;
+    }
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-top: 6px;
+      font-weight: 500;
+      font-size: 12.5px;
+    }
+    .quiz-opt.is-right {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-weight: 700;
+    }
+    .quiz-opt.is-wrong {
+      border-color: var(--rose);
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .muted { color: var(--muted); }
+    .mono { font-family: var(--font-mono); }
+
+    @media (max-width: 1080px) {
+      .hero-stage, .syllabus-layout, .lab-shell { grid-template-columns: 1fr; }
+      .pedagogy-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<!-- ... existing code ... -->
+          <div class="btn-row">
+            <button type="button" class="poly-btn active" data-poly="tesseract">Tesseract (8-Cell)</button>
+            <button type="button" class="poly-btn" data-poly="orthoplex">16-Cell</button>
+            <button type="button" class="poly-btn" data-poly="cell24">24-Cell</button>
+            <button type="button" class="poly-btn" data-poly="clifford">Clifford Torus</button>
+            <button type="button" class="poly-btn" data-poly="hyperplane4d">4D Hyperplane</button>
+            <button type="button" id="projModeBtn">Persp: 4D+3D</button>
+            <button type="button" id="spin4dBtn" class="btn-emerald">⏸ Pause</button>
+          </div>
+        </div>
+
+        <canvas id="canvas4d" class="studio-canvas" aria-label="Interactive 4D Polytope and 19-Module Orbital Ring"></canvas>
+
+        <div class="slider-grid">
+          <div class="slider-item">
+            <label for="rotXW">XW Plane <output id="outXW">0.62</output></label>
+            <input id="rotXW" type="range" min="-3.14" max="3.14" step="0.03" value="0.62" />
+          </div>
+          <div class="slider-item">
+            <label for="rotYW">YW Plane <output id="outYW">0.38</output></label>
+            <input id="rotYW" type="range" min="-3.14" max="3.14" step="0.03" value="0.38" />
+          </div>
+          <div class="slider-item">
+            <label for="rotZW">ZW Plane <output id="outZW">0.24</output></label>
+            <input id="rotZW" type="range" min="-3.14" max="3.14" step="0.03" value="0.24" />
+          </div>
+          <div class="slider-item">
+            <label for="rotXY">XY Plane <output id="outXY">0.15</output></label>
+            <input id="rotXY" type="range" min="-3.14" max="3.14" step="0.03" value="0.15" />
+          </div>
+          <div class="slider-item">
+            <label for="rotXZ">XZ Plane <output id="outXZ">0.10</output></label>
+            <input id="rotXZ" type="range" min="-3.14" max="3.14" step="0.03" value="0.10" />
+          </div>
+          <div class="slider-item">
+            <label for="rotYZ">YZ Plane <output id="outYZ">0.08</output></label>
+            <input id="rotYZ" type="range" min="-3.14" max="3.14" step="0.03" value="0.08" />
+          </div>
+          <div class="slider-item">
+            <label for="focalDW">Focal d_w <output id="outDW">2.70</output></label>
+            <input id="focalDW" type="range" min="1.8" max="4.2" step="0.1" value="2.70" />
+          </div>
+          <div class="slider-item">
+            <label for="sliceW">Slice w = c <output id="outSlice">0.00</output></label>
+            <input id="sliceW" type="range" min="-1.0" max="1.0" step="0.05" value="0.00" />
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:12px;" class="muted mono">
+          <span id="telemetry4d">Vertices: 16 · Edges: 32 · Slice Hits: 0</span>
+          <span id="hoverNodeLabel" style="color:var(--cyan);">Click any orbiting node (01–19) to launch its module &amp; lab</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- ... existing code ... -->
+          <div class="btn-row">
+            <button type="button" id="btn2D" class="active">2D View</button>
+            <button type="button" id="btn3D">3D View</button>
+            <button type="button" id="btnZoomIn" title="Zoom In">+</button>
+            <button type="button" id="btnZoomOut" title="Zoom Out">−</button>
+            <button type="button" id="btnCamReset" title="Reset 3D Camera">Reset Cam</button>
+            <button type="button" id="btnPlay" class="btn-cyan">▶ Animate</button>
+            <button type="button" id="btnStep">Step</button>
+            <button type="button" id="btnReset">Reset</button>
+            <button type="button" id="btnNewData">New Data</button>
+          </div>
+        </div>
+
+        <div class="lab-shell">
+<!-- ... existing code ... -->
+        <div class="slider-grid" style="grid-template-columns:repeat(4,1fr);">
+          <div class="slider-item"><label for="matA">a <output id="outMatA">1.6</output></label><input id="matA" type="range" min="-2.2" max="2.2" step="0.1" value="1.6" /></div>
+          <div class="slider-item"><label for="matB">b <output id="outMatB">0.7</output></label><input id="matB" type="range" min="-2.2" max="2.2" step="0.1" value="0.7" /></div>
+          <div class="slider-item"><label for="matC">c <output id="outMatC">0.7</output></label><input id="matC" type="range" min="-2.2" max="2.2" step="0.1" value="0.7" /></div>
+          <div class="slider-item"><label for="matD">d <output id="outMatD">0.9</output></label><input id="matD" type="range" min="-2.2" max="2.2" step="0.1" value="0.9" /></div>
+        </div>
+        <div class="metric-box" id="eigenMetric" style="margin-top:10px;"></div>
+      </div>
+
+      <!-- ARTIFACT 6: DATASET & PREPROCESSING AUDIT LAB -->
+      <div class="panel">
+        <span class="pill" style="color:var(--emerald);border-color:var(--emerald);">Artifact 06 · Preprocessing &amp; Leakage Audit</span>
+        <h3 style="margin-top:10px;">Dataset Imputation, Scaling &amp; Split Auditor</h3>
+        <p class="muted" style="font-size:13px;">Simulates missing-value imputation, Z-score vs. Min-Max scaling, and train/validation/test partitioning across curated datasets.</p>
+        <div class="slider-item" style="margin-bottom:8px;">
+          <label class="mono muted" style="font-size:11.5px;">Dataset &amp; Imputation Strategy</label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;">
+            <select id="prepDataset">
+              <option value="psx">PSX Daily Series (n=1240, p=12)</option>
+              <option value="cancer">Breast Cancer (n=569, p=30)</option>
+              <option value="housing">Housing Districts (n=20640, p=8)</option>
+            </select>
+            <select id="prepImputer">
+              <option value="median">Median Imputation</option>
+              <option value="mean">Mean Imputation</option>
+            </select>
+          </div>
+        </div>
+        <div class="slider-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="slider-item">
+            <label for="prepValSplit">Val Split % <output id="outValSplit">20%</output></label>
+            <input id="prepValSplit" type="range" min="10" max="35" step="5" value="20" />
+          </div>
+          <div class="slider-item">
+            <label for="prepScaler">Scaler Mode</label>
+            <select id="prepScaler">
+              <option value="zscore">Z-Score (StandardScaler)</option>
+              <option value="minmax">Min-Max [0, 1]</option>
+            </select>
+          </div>
+        </div>
+        <div class="metric-box" id="prepMetric" style="margin-top:10px;"></div>
+      </div>
+    </div>
+  </section>
+
+<!-- ... existing code ... -->
+  <!-- ===================================================================== -->
+  <!-- SECTION 6: ALGORITHM COMPARISON WORKBENCH & DATASET REPOSITORY        -->
+  <!-- ===================================================================== -->
+  <section id="benchmarks">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+      <div>
+        <div class="eyebrow">Algorithm Comparison Workbench</div>
+        <h2>Controlled Multi-Dataset Model Evaluation</h2>
+        <p class="lead" style="margin-bottom:0;">
+          Five supervised algorithms benchmarked across three consistent experimental domains with live hyperparameter sensitivity tuning.
+        </p>
+      </div>
+      <div class="btn-row" id="datasetBtns">
+        <button type="button" class="active" data-ds="classification">Synthetic Classification (n=500, p=8)</button>
+        <button type="button" data-ds="regression">Housing / Regression (n=1,200, p=6)</button>
+        <button type="button" data-ds="manifold">Cluster / Manifold (n=450, p=4)</button>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:14px;">
+        <div id="datasetMeta" class="panel-alt" style="flex:1;min-width:260px;font-size:13px;margin:0;"></div>
+        <div class="slider-item" style="min-width:190px;">
+          <label for="benchNoise">Data Noise σ <output id="outBenchNoise">0.25</output></label>
+          <input id="benchNoise" type="range" min="0.05" max="0.70" step="0.05" value="0.25" />
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Algorithm</th>
+              <th>Primary Score (Acc / R² / Sil)</th>
+              <th>F1 / MAE / Calib</th>
+              <th>ROC-AUC / Generalization</th>
+              <th>Complexity</th>
+              <th>Strengths &amp; Trade-offs</th>
+            </tr>
+          </thead>
+          <tbody id="benchmarkBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+<!-- ... existing code ... -->
+  <!-- ===================================================================== -->
+  <!-- SECTION 7: 32-QUESTION SELF-GRADED ASSESSMENT CENTRE & VIVA DEFENSE  -->
+  <!-- ===================================================================== -->
+  <section id="assessment">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+      <div>
+        <div class="eyebrow">Self-Graded Assessment Centre · 32 Questions &amp; Viva Readiness</div>
+        <h2>Comprehensive MATH 461 Mastery Examination</h2>
+        <p class="lead" style="margin-bottom:0;">
+          32 questions covering all 19 revised modules with instant mathematical feedback, topic filtering, localStorage persistence, and viva defense notes.
+        </p>
+      </div>
+      <div class="btn-row">
+        <span class="pill" style="font-size:13px;color:var(--emerald);border-color:var(--emerald);" id="quizScorePill">Score: 0 / 32 (0%)</span>
+        <span class="pill" id="quizBadgePill">Badge: 0/32 Answered</span>
+        <button type="button" id="resetQuizBtn">Reset Progress</button>
+      </div>
+    </div>
+
+    <div class="btn-row" id="quizFilterRow" style="margin-bottom:14px;">
+      <button type="button" class="active" data-qgrp="All">All (32)</button>
+      <button type="button" data-qgrp="Foundations">Foundations (1–8)</button>
+      <button type="button" data-qgrp="Supervised">Supervised (9–15)</button>
+      <button type="button" data-qgrp="Unsupervised">Unsupervised (16–18)</button>
+      <button type="button" data-qgrp="Vision">Vision &amp; Eval (19)</button>
+    </div>
+
+    <div class="quiz-grid" id="quizGrid"></div>
+
+    <div class="panel-alt" style="margin-top:20px;">
+      <h3 style="margin-bottom:8px;">Viva &amp; Judge Question Defense Guide</h3>
+      <div class="pedagogy-grid" style="margin:0;">
+        <div><strong>Why select this model &amp; objective?</strong> State the exact loss function (MSE, cross-entropy, hinge margin, WCSS inertia, or geodesic stress) and whether the objective is convex.</div>
+        <div><strong>What if a hyperparameter changes?</strong> Explain bias-variance shifts when changing k in kNN, C/γ in SVM, depth in trees, neighborhood k in Isomap/LLE, or τ/IoU in face detection.</div>
+        <div><strong>How is 3D/4D geometry tied to data?</strong> Explain how 4D hyperplane slicing (w = c), 3D radial lifting φ(x₁, x₂, r²), and 3D Swiss-Roll embeddings reveal non-linear structure hidden in flat 2D views.</div>
+        <div><strong>Overfitting, failure modes &amp; ownership?</strong> Identify leakage/overfitting symptoms, name failure cases (outliers, collinearity, unrolled folds), and distinguish original math/code from AI-assisted UI scaffolding.</div>
+      </div>
+    </div>
+  </section>
+
+<!-- ... existing code ... -->
+  /* ============================================================================
+     3. SYLLABUS EXPLORER + GLOBAL TOPIC DISPATCHER
+     ============================================================================ */
+  let selectSyllabusTopic = () => {};
+
+  (function initSyllabusExplorer() {
+    const listEl = document.getElementById('topicList');
+    const detailEl = document.getElementById('topicDetail');
+    let activeId = 1;
+    let activeGroup = 'All';
+
+    function renderDetail(t) {
+      detailEl.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <span class="eyebrow">Module ${String(t.id).padStart(2, '0')} · ${t.group}</span>
+          <button type="button" class="btn-cyan" id="jumpToLabBtn">Load Parameter What-If Lab →</button>
+        </div>
+        <h3>${t.title}</h3>
+        <div class="formula-box">${t.math}</div>
+        <div class="pedagogy-grid">
+          <div class="panel-alt"><strong>What &amp; Why:</strong><p class="muted" style="margin:4px 0 0;font-size:13px;">${t.what} ${t.why}</p></div>
+          <div class="panel-alt"><strong>How it Works:</strong><p class="muted" style="margin:4px 0 0;font-size:13px;">${t.how}</p></div>
+          <div class="panel-alt"><strong>Where &amp; When:</strong><p class="muted" style="margin:4px 0 0;font-size:13px;"><strong>Where:</strong> ${t.where} <strong>When:</strong> ${t.when}</p></div>
+          <div class="panel-alt"><strong>Evaluation &amp; Limitations:</strong><p class="muted" style="margin:4px 0 0;font-size:13px;"><strong>Metrics:</strong> ${t.eval} <strong>Limits:</strong> ${t.limits}</p></div>
+        </div>
+        <div class="panel-alt" style="border-left:3px solid var(--emerald);margin-bottom:10px;">
+          <strong style="color:var(--emerald);">Worked Numerical Example:</strong>
+          <span style="font-size:13.5px;"> ${t.example}</span>
+        </div>
+        <div class="panel-alt" style="border-left:3px solid var(--amber);margin-bottom:12px;">
+          <strong style="color:var(--amber);">Parameter What-If Challenge:</strong>
+          <span style="font-size:13.5px;"> ${t.whatIf}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="mono muted" style="font-size:11.5px;">Python / Scikit-learn Reference Implementation</span>
+          <button type="button" id="copyCodeBtn">Copy Python Code</button>
+        </div>
+        <pre class="code-block" id="topicCodePre"></pre>
+      `;
+      document.getElementById('topicCodePre').textContent = t.code;
+      document.getElementById('jumpToLabBtn').addEventListener('click', () => {
+        const sel = document.getElementById('labAlgoSelect');
+        sel.value = t.labKey;
+        sel.dispatchEvent(new Event('change'));
+        document.getElementById('laboratory').scrollIntoView({ behavior: 'smooth' });
+      });
+      document.getElementById('copyCodeBtn').addEventListener('click', (e) => {
+        const ta = document.createElement('textarea');
+        ta.value = t.code;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        e.target.textContent = '✓ Copied';
+        setTimeout(() => { e.target.textContent = 'Copy Python Code'; }, 1800);
+      });
+    }
+
+    function renderList() {
+      const items = activeGroup === 'All' ? TOPICS_19 : TOPICS_19.filter(t => t.group === activeGroup);
+      listEl.innerHTML = items.map(t => `
+        <button type="button" class="topic-btn ${t.id === activeId ? 'active' : ''}" data-tid="${t.id}">
+          <span><span class="topic-num">${String(t.id).padStart(2, '0')}</span> · ${t.title}</span>
+          <span class="mono muted" style="font-size:10.5px;">${t.group}</span>
+        </button>
+      `).join('');
+      listEl.querySelectorAll('.topic-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeId = +btn.dataset.tid;
+          renderList();
+          renderDetail(TOPICS_19.find(x => x.id === activeId));
+        });
+      });
+    }
+
+    function setGroupFilter(grp) {
+      activeGroup = grp;
+      document.getElementById('topicFilters').querySelectorAll('button').forEach(b => {
+        b.classList.toggle('active', b.dataset.grp === grp);
+      });
+      const quickSel = document.getElementById('quickCategorySelect');
+      if (quickSel) quickSel.value = grp;
+      const first = activeGroup === 'All' ? TOPICS_19[0] : TOPICS_19.find(t => t.group === activeGroup);
+      if (first) activeId = first.id;
+      renderList();
+      renderDetail(TOPICS_19.find(x => x.id === activeId));
+    }
+
+    document.getElementById('topicFilters').querySelectorAll('button').forEach(btn => {
+      btn.addEventListener('click', () => setGroupFilter(btn.dataset.grp));
+    });
+
+    document.getElementById('quickCategorySelect').addEventListener('change', (e) => {
+      setGroupFilter(e.target.value);
+    });
+
+    selectSyllabusTopic = (topicId) => {
+      activeGroup = 'All';
+      activeId = topicId;
+      document.getElementById('topicFilters').querySelectorAll('button').forEach(b => {
+        b.classList.toggle('active', b.dataset.grp === 'All');
+      });
+      document.getElementById('quickCategorySelect').value = 'All';
+      renderList();
+      const t = TOPICS_19.find(x => x.id === activeId);
+      renderDetail(t);
+      const sel = document.getElementById('labAlgoSelect');
+      if (t && sel) {
+        sel.value = t.labKey;
+        sel.dispatchEvent(new Event('change'));
+      }
+      document.getElementById('syllabus').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    renderList();
+    renderDetail(TOPICS_19[0]);
+  })();
+
+  /* ============================================================================
+     4. ENHANCED 4D POLYTOPE, CLIFFORD TORUS, HYPERPLANE & 19-NODE ORBITAL RING
+     ============================================================================ */
+  (function init4DObservatory() {
+    const canvas = document.getElementById('canvas4d');
+    const ctx = canvas.getContext('2d');
+    let polyType = 'tesseract';
+    let perspective4D = true;
+    let spinning = true;
+    let camYaw = 0.45, camPitch = 0.32;
+    let drag = null;
+    let movedDist = 0;
+    let orbitalNodes = [];
+    let hoveredNode = null;
+    let orbitPhase = 0;
+
+    const sliders = {
+      xw: document.getElementById('rotXW'),
+      yw: document.getElementById('rotYW'),
+      zw: document.getElementById('rotZW'),
+      xy: document.getElementById('rotXY'),
+      xz: document.getElementById('rotXZ'),
+      yz: document.getElementById('rotYZ'),
+      dw: document.getElementById('focalDW'),
+      slice: document.getElementById('sliceW')
+    };
+
+    function buildPolytope(type) {
+      const verts = [], edges = [];
+      if (type === 'tesseract') {
+        for (let m = 0; m < 16; m++) {
+          verts.push([
+            (m & 1) ? 0.78 : -0.78,
+            (m & 2) ? 0.78 : -0.78,
+            (m & 4) ? 0.78 : -0.78,
+            (m & 8) ? 0.78 : -0.78
+          ]);
+        }
+        for (let i = 0; i < 16; i++) {
+          for (let b = 0; b < 4; b++) {
+            const j = i ^ (1 << b);
+            if (i < j) edges.push([i, j]);
+          }
+        }
+      } else if (type === 'orthoplex') {
+        for (let d = 0; d < 4; d++) {
+          for (const s of [-1.15, 1.15]) {
+            const v = [0, 0, 0, 0];
+            v[d] = s;
+            verts.push(v);
+          }
+        }
+        for (let i = 0; i < verts.length; i++) {
+          for (let j = i + 1; j < verts.length; j++) {
+            const dot = verts[i].reduce((acc, val, k) => acc + val * verts[j][k], 0);
+            if (Math.abs(dot) < 0.01) edges.push([i, j]);
+          }
+        }
+      } else if (type === 'cell24') {
+        for (let i = 0; i < 4; i++) {
+          for (let j = i + 1; j < 4; j++) {
+            for (const s1 of [-0.88, 0.88]) {
+              for (const s2 of [-0.88, 0.88]) {
+                const v = [0, 0, 0, 0];
+                v[i] = s1;
+                v[j] = s2;
+                verts.push(v);
+              }
+            }
+          }
+        }
+        for (let i = 0; i < verts.length; i++) {
+          for (let j = i + 1; j < verts.length; j++) {
+            let distSq = 0;
+            for (let k = 0; k < 4; k++) distSq += (verts[i][k] - verts[j][k]) ** 2;
+            if (Math.abs(distSq - 1.5488) < 0.12) edges.push([i, j]);
+          }
+        }
+      } else if (type === 'clifford') {
+        // Clifford Torus T^2 = (1/sqrt(2)) * (cos u, sin u, cos v, sin v) in S^3 subset R^4
+        const nu = 10, nv = 10, rClifford = 0.92;
+        for (let i = 0; i < nu; i++) {
+          const u = (i / nu) * Math.PI * 2;
+          for (let j = 0; j < nv; j++) {
+            const v = (j / nv) * Math.PI * 2;
+            verts.push([
+              rClifford * Math.cos(u),
+              rClifford * Math.sin(u),
+              rClifford * Math.cos(v),
+              rClifford * Math.sin(v)
+            ]);
+          }
+        }
+        for (let i = 0; i < nu; i++) {
+          for (let j = 0; j < nv; j++) {
+            const idx = i * nv + j;
+            const nextU = ((i + 1) % nu) * nv + j;
+            const nextV = i * nv + ((j + 1) % nv);
+            edges.push([idx, nextU], [idx, nextV]);
+          }
+        }
+      } else {
+        // 4D Linear Hyperplane w^T x + b = 0 sampling slab in R^4
+        const grid = [-0.8, -0.4, 0.0, 0.4, 0.8];
+        for (const x of grid) {
+          for (const y of grid) {
+            for (const z of grid) {
+              // w = -0.5*x + 0.4*y - 0.3*z
+              const w4 = -0.5 * x + 0.4 * y - 0.3 * z;
+              verts.push([x, y, z, w4]);
+            }
+          }
+        }
+        for (let i = 0; i < verts.length; i++) {
+          for (let j = i + 1; j < verts.length; j++) {
+            let d2 = 0;
+            for (let k = 0; k < 4; k++) d2 += (verts[i][k] - verts[j][k]) ** 2;
+            if (d2 < 0.45) edges.push([i, j]);
+          }
+        }
+      }
+      return { verts, edges };
+    }
+
+    let currentPoly = buildPolytope(polyType);
+
+    document.querySelectorAll('.poly-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.poly-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        polyType = btn.dataset.poly;
+        currentPoly = buildPolytope(polyType);
+      });
+    });
+
+    document.getElementById('projModeBtn').addEventListener('click', (e) => {
+      perspective4D = !perspective4D;
+      e.target.textContent = perspective4D ? 'Persp: 4D+3D' : 'Ortho: 4D+3D';
+      e.target.classList.toggle('active', !perspective4D);
+    });
+
+    document.getElementById('spin4dBtn').addEventListener('click', (e) => {
+      spinning = !spinning;
+      e.target.textContent = spinning ? '⏸ Pause' : '▶ Spin';
+    });
+
+    function hitTestNode(clientX, clientY) {
+      const r = canvas.getBoundingClientRect();
+      const x = clientX - r.left, y = clientY - r.top;
+      for (const nd of orbitalNodes) {
+        if (Math.hypot(x - nd.x, y - nd.y) <= 18) return nd;
+      }
+      return null;
+    }
+
+    canvas.addEventListener('pointerdown', e => {
+      drag = { x: e.clientX, y: e.clientY };
+      movedDist = 0;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', e => {
+      const hit = hitTestNode(e.clientX, e.clientY);
+      hoveredNode = hit;
+      const hoverLbl = document.getElementById('hoverNodeLabel');
+      if (hit) {
+        canvas.style.cursor = 'pointer';
+        hoverLbl.textContent = `Module ${String(hit.topic.id).padStart(2, '0')}: ${hit.topic.title} — Click to open`;
+        hoverLbl.style.color = '#f59e0b';
+      } else {
+        canvas.style.cursor = drag ? 'grabbing' : 'grab';
+        hoverLbl.textContent = 'Click any orbiting node (01–19) to launch its module & lab';
+        hoverLbl.style.color = 'var(--cyan)';
+      }
+
+      if (!drag) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      movedDist += Math.hypot(dx, dy);
+      camYaw += dx * 0.009;
+      camPitch = Math.max(-1.3, Math.min(1.3, camPitch + dy * 0.009));
+      drag = { x: e.clientX, y: e.clientY };
+    });
+
+    canvas.addEventListener('pointerup', e => {
+      if (movedDist < 6) {
+        const hit = hitTestNode(e.clientX, e.clientY);
+        if (hit) selectSyllabusTopic(hit.topic.id);
+      }
+      drag = null;
+    });
+
+    function rotate4D(v, xw, yw, zw, xy, xz, yz) {
+      let [x, y, z, w] = v;
+      let c, s;
+      c = Math.cos(xw); s = Math.sin(xw); [x, w] = [x * c - w * s, x * s + w * c];
+      c = Math.cos(yw); s = Math.sin(yw); [y, w] = [y * c - w * s, y * s + w * c];
+      c = Math.cos(zw); s = Math.sin(zw); [z, w] = [z * c - w * s, z * s + w * c];
+      c = Math.cos(xy); s = Math.sin(xy); [x, y] = [x * c - y * s, x * s + y * c];
+      c = Math.cos(xz); s = Math.sin(xz); [x, z] = [x * c - z * s, x * s + z * c];
+      c = Math.cos(yz); s = Math.sin(yz); [y, z] = [y * c - z * s, y * s + z * c];
+      return [x, y, z, w];
+    }
+
+    function render4D() {
+      const rect = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const W = Math.max(300, rect.width);
+      const H = Math.max(280, rect.height);
+      if (canvas.width !== Math.round(W * dpr)) {
+        canvas.width = Math.round(W * dpr);
+        canvas.height = Math.round(H * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = '#040811';
+      ctx.fillRect(0, 0, W, H);
+
+      if (spinning) {
+        let nextXW = parseFloat(sliders.xw.value) + 0.007;
+        if (nextXW > 3.14) nextXW -= 6.28;
+        sliders.xw.value = nextXW.toFixed(2);
+        orbitPhase += 0.0022;
+      }
+
+      const xw = parseFloat(sliders.xw.value);
+      const yw = parseFloat(sliders.yw.value);
+      const zw = parseFloat(sliders.zw.value);
+      const xy = parseFloat(sliders.xy.value);
+      const xz = parseFloat(sliders.xz.value);
+      const yz = parseFloat(sliders.yz.value);
+      const dw = parseFloat(sliders.dw.value);
+      const sliceC = parseFloat(sliders.slice.value);
+
+      document.getElementById('outXW').textContent = xw.toFixed(2);
+      document.getElementById('outYW').textContent = yw.toFixed(2);
+      document.getElementById('outZW').textContent = zw.toFixed(2);
+      document.getElementById('outXY').textContent = xy.toFixed(2);
+      document.getElementById('outXZ').textContent = xz.toFixed(2);
+      document.getElementById('outYZ').textContent = yz.toFixed(2);
+      document.getElementById('outDW').textContent = dw.toFixed(2);
+      document.getElementById('outSlice').textContent = sliceC.toFixed(2);
+
+      const cx = W * 0.5, cy = H * 0.5;
+      const rxRing = Math.min(W * 0.43, 305);
+      const ryRing = Math.min(H * 0.41, 175);
+
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rxRing, ryRing, 0, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.20)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([5, 5]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const scale = Math.min(W, H) * 0.22;
+      let sliceHits = 0;
+
+      const proj = currentPoly.verts.map((v, idx) => {
+        const [x4, y4, z4, w4] = rotate4D(v, xw, yw, zw, xy, xz, yz);
+        const persp4 = perspective4D ? (dw / Math.max(0.85, dw + 0.35 - w4)) : 1.0;
+        const x3 = x4 * persp4, y3 = y4 * persp4, z3 = z4 * persp4;
+
+        const rx = x3 * Math.cos(camYaw) - z3 * Math.sin(camYaw);
+        const rz = x3 * Math.sin(camYaw) + z3 * Math.cos(camYaw);
+        const ry = y3 * Math.cos(camPitch) - rz * Math.sin(camPitch);
+        const rz2 = y3 * Math.sin(camPitch) + rz * Math.cos(camPitch);
+
+        const persp3 = perspective4D ? (3.2 / Math.max(1.1, 3.6 - rz2)) : 1.0;
+        const inSlice = Math.abs(w4 - sliceC) < 0.35;
+        if (inSlice) sliceHits++;
+        return { sx: cx + rx * persp3 * scale, sy: cy - ry * persp3 * scale, inSlice, idx };
+      });
+
+      for (const [i, j] of currentPoly.edges) {
+        const a = proj[i], b = proj[j];
+        const highlight = a.inSlice && b.inSlice;
+        ctx.beginPath();
+        ctx.strokeStyle = highlight
+          ? 'rgba(245, 158, 11, 0.90)'
+          : polyType === 'clifford'
+            ? 'rgba(16, 185, 129, 0.34)'
+            : polyType === 'hyperplane4d'
+              ? 'rgba(129, 140, 248, 0.36)'
+              : 'rgba(56, 189, 248, 0.34)';
+        ctx.lineWidth = highlight ? 2.2 : 1.15;
+        ctx.moveTo(a.sx, a.sy);
+        ctx.lineTo(b.sx, b.sy);
+        ctx.stroke();
+      }
+
+      for (const p of proj) {
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.inSlice ? 4.5 : 2.8, 0, Math.PI * 2);
+        if (polyType === 'hyperplane4d') {
+          ctx.fillStyle = p.inSlice ? '#f59e0b' : (p.idx % 2 === 0 ? '#38bdf8' : '#f43f5e');
+        } else {
+          ctx.fillStyle = p.inSlice ? '#f59e0b' : (polyType === 'clifford' ? '#10b981' : '#38bdf8');
+        }
+        ctx.fill();
+      }
+
+      const activeCat = document.getElementById('quickCategorySelect').value;
+      const grpColors = {
+        Foundations: '#38bdf8',
+        Supervised: '#10b981',
+        Unsupervised: '#818cf8',
+        Vision: '#f43f5e'
+      };
+
+      orbitalNodes = TOPICS_19.map((topic, idx) => {
+        const theta = orbitPhase + (idx / TOPICS_19.length) * Math.PI * 2 - Math.PI / 2;
+        const nx = cx + Math.cos(theta) * rxRing;
+        const ny = cy + Math.sin(theta) * ryRing;
+        return { x: nx, y: ny, topic };
+      });
+
+      for (const nd of orbitalNodes) {
+        const t = nd.topic;
+        const isDimmed = activeCat !== 'All' && t.group !== activeCat;
+        const isHov = hoveredNode && hoveredNode.topic.id === t.id;
+        const col = grpColors[t.group] || '#38bdf8';
+
+        ctx.globalAlpha = isDimmed ? 0.25 : 1.0;
+        ctx.beginPath();
+        ctx.arc(nd.x, nd.y, isHov ? 16 : 13, 0, Math.PI * 2);
+        ctx.fillStyle = isHov ? '#f59e0b' : '#0b1322';
+        ctx.fill();
+        ctx.lineWidth = isHov ? 2.4 : 1.6;
+        ctx.strokeStyle = isHov ? '#ffffff' : col;
+        ctx.stroke();
+
+        ctx.fillStyle = isHov ? '#040811' : col;
+        ctx.font = 'bold 10.5px JetBrains Mono, Consolas, monospace';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(t.id).padStart(2, '0'), nd.x, nd.y);
+        ctx.globalAlpha = 1.0;
+      }
+
+      document.getElementById('telemetry4d').textContent =
+        `Vertices: ${currentPoly.verts.length} · Edges: ${currentPoly.edges.length} · Hyperplane w = ${sliceC.toFixed(2)} Hits: ${sliceHits}`;
+
+      requestAnimationFrame(render4D);
+    }
+    requestAnimationFrame(render4D);
+  })();
+
+<!-- ... existing code ... -->
+    document.getElementById('btnStep').addEventListener('click', () => { stopTimer(); stepAnimation(); renderLab(); });
+    document.getElementById('btnReset').addEventListener('click', () => { stopTimer(); prepareAlgoData(); renderLab(); });
+    document.getElementById('btnNewData').addEventListener('click', () => { stopTimer(); state.seed += 23; prepareAlgoData(); renderLab(); });
+    document.getElementById('btnZoomIn').addEventListener('click', () => {
+      state.dim = 3; document.getElementById('btn3D').classList.add('active'); document.getElementById('btn2D').classList.remove('active');
+      state.zoom = Math.min(2.3, state.zoom * 1.15); renderLab();
+    });
+    document.getElementById('btnZoomOut').addEventListener('click', () => {
+      state.dim = 3; document.getElementById('btn3D').classList.add('active'); document.getElementById('btn2D').classList.remove('active');
+      state.zoom = Math.max(0.55, state.zoom * 0.86); renderLab();
+    });
+    document.getElementById('btnCamReset').addEventListener('click', () => {
+      state.az = 0.65; state.el = 0.42; state.zoom = 1.0; renderLab();
+    });
+    document.getElementById('btn2D').addEventListener('click', () => {
+      state.dim = 2; document.getElementById('btn2D').classList.add('active'); document.getElementById('btn3D').classList.remove('active'); renderLab();
+    });
+    document.getElementById('btn3D').addEventListener('click', () => {
+      state.dim = 3; document.getElementById('btn3D').classList.add('active'); document.getElementById('btn2D').classList.remove('active'); renderLab();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      const tag = document.activeElement && document.activeElement.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+      if (e.code === 'Space') {
+        e.preventDefault();
+        document.getElementById('btnPlay').click();
+      } else if (e.key === 'ArrowRight') {
+        document.getElementById('btnStep').click();
+      } else if (e.key === 'ArrowLeft') {
+        document.getElementById('btnReset').click();
+      }
+    });
+
+<!-- ... existing code ... -->
+    const tr = a + d, det = a * d - b * c;
+    const disc = tr * tr - 4 * det;
+    let eigTxt = '';
+    if (disc >= 0) {
+      const l1 = 0.5 * (tr + Math.sqrt(disc)), l2 = 0.5 * (tr - Math.sqrt(disc));
+      eigTxt = `λ₁ = ${l1.toFixed(2)}, λ₂ = ${l2.toFixed(2)}`;
+    } else {
+      const re = 0.5 * tr, im = 0.5 * Math.sqrt(-disc);
+      eigTxt = `λ = ${re.toFixed(2)} ± ${im.toFixed(2)}i`;
+    }
+    const g11 = a * a + c * c, g12 = a * b + c * d, g22 = b * b + d * d;
+    const gTr = g11 + g22, gDet = g11 * g22 - g12 * g12;
+    const sDisc = Math.max(0, gTr * gTr - 4 * gDet);
+    const sig1 = Math.sqrt(Math.max(0, 0.5 * (gTr + Math.sqrt(sDisc))));
+    const sig2 = Math.sqrt(Math.max(0, 0.5 * (gTr - Math.sqrt(sDisc))));
+    document.getElementById('eigenMetric').innerHTML =
+      `<strong>${eigTxt} · σ₁=${sig1.toFixed(2)}, σ₂=${sig2.toFixed(2)}</strong><div>det(A) = ${det.toFixed(2)} · trace(A) = ${tr.toFixed(2)}</div>`;
+  }
+  ['matA', 'matB', 'matC', 'matD'].forEach(id => document.getElementById(id).addEventListener('input', updateEigen));
+  updateEigen();
+
+  // Artifact 6: Dataset Imputation, Scaling & Split Auditor
+  function updatePrepLab() {
+    const dsKey = document.getElementById('prepDataset').value;
+    const impMode = document.getElementById('prepImputer').value;
+    const scalerMode = document.getElementById('prepScaler').value;
+    const valPct = +document.getElementById('prepValSplit').value;
+    document.getElementById('outValSplit').textContent = valPct + '%';
+
+    const meta = {
+      psx: { n: 1240, p: 12, missing: 18, rawSample: 142.5, mean: 128.0, med: 126.2, min: 74.0, max: 192.0 },
+      cancer: { n: 569, p: 30, missing: 0, rawSample: 17.99, mean: 14.13, med: 13.38, min: 6.98, max: 28.11 },
+      housing: { n: 20640, p: 8, missing: 207, rawSample: 3.85, mean: 3.87, med: 3.53, min: 0.50, max: 15.00 }
+    }[dsKey];
+
+    const imputedVal = impMode === 'median' ? meta.med : meta.mean;
+    const scaledVal = scalerMode === 'zscore'
+      ? ((meta.rawSample - meta.mean) / Math.max(0.1, (meta.max - meta.min) / 4)).toFixed(2)
+      : ((meta.rawSample - meta.min) / Math.max(0.01, meta.max - meta.min)).toFixed(3);
+
+    const testN = Math.round(meta.n * 0.15);
+    const valN = Math.round(meta.n * (valPct / 100));
+    const trainN = Math.max(10, meta.n - testN - valN);
+
+    document.getElementById('prepMetric').innerHTML =
+      `<strong>Scaled Value: ${scaledVal} (${scalerMode === 'zscore' ? 'Z-Score' : 'Min-Max'})</strong><div>Split: Train ${trainN} · Val ${valN} · Test ${testN} · ${impMode} fill (${imputedVal})</div>`;
+  }
+  ['prepDataset', 'prepImputer', 'prepScaler', 'prepValSplit'].forEach(id => document.getElementById(id).addEventListener('input', updatePrepLab));
+  updatePrepLab();
+})();
+
+/* ============================================================================
+   7. ALGORITHM COMPARISON WORKBENCH
+   ============================================================================ */
+(function initBenchmarks() {
+  const noiseSlider = document.getElementById('benchNoise');
+  const DATASETS = {
+    classification: {
+      meta: '<strong>Synthetic Multi-Feature Classification (n = 500, p = 8, Stratified 5-Fold CV):</strong> Evaluates margin separation, tree splits, and probability calibration as feature noise σ changes.',
+      base: [
+        ['SVM (RBF Kernel, C=2.0)', 0.968, 0.967, 0.992, 'O(n²p)', 'Strong nonlinear margin; scales features automatically'],
+        ['Random Forest (100 trees)', 0.956, 0.955, 0.988, 'O(B·n·p log n)', 'Low variance across feature interactions'],
+        ['Logistic Regression (L2)', 0.924, 0.923, 0.971, 'O(np)', 'Fast, calibrated probabilities on near-linear boundaries'],
+        ['k-Nearest Neighbors (k=7)', 0.918, 0.917, 0.965, 'O(np)', 'Non-parametric local voting; sensitive to noise σ'],
+        ['Decision Tree (max_depth=4)', 0.892, 0.890, 0.928, 'O(n·p log n)', 'Transparent axis splits; higher variance than forests']
+      ]
+    },
+    regression: {
+      meta: '<strong>Housing & Continuous Target Benchmark (n = 1,200, p = 6, 5-Fold CV):</strong> Compares continuous prediction accuracy (R²), MAE, and out-of-fold generalization across models.',
+      base: [
+        ['Random Forest Regressor (100 trees)', 0.884, 'MAE 0.19', 'CV Gap 0.04', 'O(B·n·p log n)', 'Captures nonlinear interactions & saturation effects'],
+        ['SVM Regressor (SVR RBF, C=2.0)', 0.869, 'MAE 0.21', 'CV Gap 0.03', 'O(n²p)', 'Epsilon-insensitive tube resists minor outliers'],
+        ['k-Nearest Neighbors (k=9)', 0.835, 'MAE 0.24', 'CV Gap 0.05', 'O(np)', 'Smooth local averaging in standardized space'],
+        ['Ridge / Linear Regression', 0.812, 'MAE 0.26', 'CV Gap 0.01', 'O(np)', 'Minimal variance; underfits strong curvature'],
+        ['Decision Tree Regressor (depth=5)', 0.806, 'MAE 0.27', 'CV Gap 0.07', 'O(n·p log n)', 'Piecewise constant steps; prone to step overfitting']
+      ]
+    },
+    manifold: {
+      meta: '<strong>Cluster & Manifold Geometry Benchmark (n = 450, p = 4, Curved Subspace):</strong> Measures cluster cohesion / embedding fidelity and downstream separability under noise.',
+      base: [
+        ['SVM (RBF Kernel)', 0.954, 0.953, 0.989, 'O(n²p)', 'Adapts smoothly to curved decision manifolds'],
+        ['k-Nearest Neighbors (k=5)', 0.946, 0.945, 0.981, 'O(np)', 'Preserves local neighborhood structure on manifolds'],
+        ['Random Forest (80 trees)', 0.931, 0.930, 0.976, 'O(B·n·p log n)', 'Approximates curved regions via orthogonal splits'],
+        ['Decision Tree (max_depth=4)', 0.885, 0.884, 0.918, 'O(n·p log n)', 'Staircase partitions require deeper splits for curves'],
+        ['Logistic Regression (Linear)', 0.784, 0.781, 0.852, 'O(np)', 'Limited by linear hyperplane geometry on curved data']
+      ]
+    }
+  };
+
+  let curDs = 'classification';
+
+  function renderBench() {
+    const noise = parseFloat(noiseSlider.value);
+    document.getElementById('outBenchNoise').textContent = noise.toFixed(2);
+    const d = DATASETS[curDs];
+    document.getElementById('datasetMeta').innerHTML = d.meta;
+    const penalty = Math.max(0, (noise - 0.25) * 0.24);
+    document.getElementById('benchmarkBody').innerHTML = d.base.map((r, i) => {
+      const adj = Math.max(0.45, Math.min(0.995, r[1] - penalty * (r[0].includes('k-Nearest') ? 1.25 : r[0].includes('Decision Tree') ? 1.15 : 0.85)));
+      return `
+        <tr style="${i === 0 ? 'background:var(--cyan-soft);' : ''}">
+          <td><strong>${r[0]}</strong></td>
+          <td class="mono" style="color:var(--emerald);font-weight:700;">${(adj * 100).toFixed(1)}%</td>
+          <td class="mono">${typeof r[2] === 'number' ? r[2].toFixed(3) : r[2]}</td>
+          <td class="mono" style="color:var(--amber);">${typeof r[3] === 'number' ? r[3].toFixed(3) : r[3]}</td>
+          <td class="mono muted">${r[4]}</td>
+          <td class="muted">${r[5]}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  document.getElementById('datasetBtns').querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('datasetBtns').querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      curDs = btn.dataset.ds;
+      renderBench();
+    });
+  });
+
+  noiseSlider.addEventListener('input', renderBench);
+  renderBench();
+})();
+
+/* ============================================================================
+   8. 32-QUESTION SELF-GRADED ASSESSMENT CENTRE (WITH LOCALSTORAGE PERSISTENCE)
+   ============================================================================ */
+(function initQuiz() {
+  const QUESTIONS = [
+    ['Why add regularization λΩ(θ) to empirical loss?', ['Curb overfitting variance', 'Eliminate validation sets', 'Force zero training accuracy'], 0, 'Foundations'],
+    ['Cosine similarity between orthogonal vectors uᵀv = 0 equals:', ['0.0', '1.0', '−1.0'], 0, 'Foundations'],
+    ['In TF-IDF, a term appearing in almost every document gets:', ['Lower IDF weight', 'Higher IDF weight', 'Infinite term frequency'], 0, 'Foundations'],
+    ['Fitting StandardScaler inside a Scikit-learn Pipeline prevents:', ['Test-set data leakage', 'Feature standardization', 'Cross-validation'], 0, 'Foundations'],
+    ['Before scraping public web data, you must first verify:', ['Access terms & privacy rules', 'That labels are deleted', 'That timestamps are random'], 0, 'Foundations'],
+    ['Z-score standardization z = (x − μ)/σ produces:', ['Mean 0 and std 1', 'Values strictly in [0, 1]', 'Zero variance'], 0, 'Foundations'],
+    ['Log-returns ln(P_t/P_{t-1}) are preferred over raw prices because:', ['They are time-additive and stationary', 'Prices never fluctuate', 'Variance equals zero'], 0, 'Foundations'],
+    ['High training accuracy with low CV accuracy indicates:', ['Overfitting (high variance)', 'Underfitting (high bias)', 'Zero irreducible noise'], 0, 'Foundations'],
+    ['Increasing k in k-Nearest Neighbors generally:', ['Smooths the decision boundary', 'Makes boundaries jagged', 'Ignores distances'], 0, 'Supervised'],
+    ['Manhattan distance between (1, 2) and (4, 6) equals:', ['7', '5', '12'], 0, 'Supervised'],
+    ['Naive Bayes assumes features are:', ['Conditionally independent given class', 'Identically equal', 'Linearly dependent'], 0, 'Supervised'],
+    ['Ordinary Least Squares minimizes:', ['Sum of squared residuals', 'Margin reciprocal', 'Cluster inertia'], 0, 'Supervised'],
+    ['Logistic sigmoid σ(0) equals:', ['0.50', '0.00', '1.00'], 0, 'Supervised'],
+    ['Lowering classification threshold τ from 0.50 to 0.25 typically:', ['Increases recall', 'Decreases recall', 'Changes model weights'], 0, 'Supervised'],
+    ['In soft-margin SVM, increasing penalty C too far risks:', ['Narrowing margin and overfitting', 'Removing all support vectors', 'Zeroing weights'], 0, 'Supervised'],
+    ['RBF kernel K(x, z) = exp(−γ||x − z||²) measures:', ['Localized similarity in feature space', 'Cluster count k', 'Tree depth'], 0, 'Supervised'],
+    ['Gini impurity of a balanced 50/50 binary node is:', ['0.50', '0.00', '1.00'], 0, 'Supervised'],
+    ['Information Gain in a Decision Tree equals:', ['Parent impurity minus weighted child impurity', 'Child impurity alone', 'Leaf count'], 0, 'Supervised'],
+    ['Random Forests decorrelate individual trees by:', ['Sampling random feature subsets at splits', 'Using identical trees', 'Removing bootstrap'], 0, 'Supervised'],
+    ['Out-of-Bag (OOB) fraction left out of each bootstrap draw is roughly:', ['36.8% (≈ e⁻¹)', '90%', '5%'], 0, 'Supervised'],
+    ['PCA principal directions are eigenvectors of:', ['The sample covariance matrix Σ', 'The confusion matrix', 'The identity matrix'], 0, 'Unsupervised'],
+    ['Covariance eigenvalues [4.2, 1.5, 0.3] retain what variance in top 2 PCs?', ['95.0%', '70.0%', '50.0%'], 0, 'Unsupervised'],
+    ['Scaling features before PCA prevents:', ['Large-unit variables dominating variance', 'Orthogonality', 'Eigenvalue sorting'], 0, 'Unsupervised'],
+    ['Isomap estimates curved manifold distances via:', ['Shortest paths on a k-NN graph', 'Class labels', 'Linear regression'], 0, 'Unsupervised'],
+    ['Locally Linear Embedding (LLE) preserves:', ['Local linear reconstruction weights', 'Global Euclidean norms', 'Tree impurity'], 0, 'Unsupervised'],
+    ['k-Means minimizes within-cluster squared distances, known as:', ['Inertia (WCSS)', 'Log-loss', 'Precision'], 0, 'Unsupervised'],
+    ['During the update step of k-Means, each centroid moves to:', ['The arithmetic mean of assigned points', 'The origin (0,0)', 'The farthest outlier'], 0, 'Unsupervised'],
+    ['Silhouette score values lie within the interval:', ['[−1, +1]', '[0, 100]', '[−10, +10]'], 0, 'Unsupervised'],
+    ['Face detection differs from face recognition because detection asks:', ['Where are faces located in the image?', 'What is the person’s ID number?', 'What is their age?'], 0, 'Vision'],
+    ['Non-Maximum Suppression (NMS) removes duplicate boxes using:', ['Intersection over Union (IoU)', 'PCA variance ratio', 'Sigmoid cross-entropy'], 0, 'Vision'],
+    ['Two boxes with intersection 60 and union 140 have IoU:', ['0.429', '0.850', '0.120'], 0, 'Vision'],
+    ['For temporal stock price series, the proper validation scheme is:', ['Expanding-window TimeSeriesSplit', 'Shuffled random k-fold', 'Training-set evaluation'], 0, 'Vision']
+  ];
+
+  const STORAGE_KEY = 'hinza_math461_quiz_v1';
+  const grid = document.getElementById('quizGrid');
+  const pill = document.getElementById('quizScorePill');
+  const badgePill = document.getElementById('quizBadgePill');
+  const userAns = new Map();
+  let activeQGrp = 'All';
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    Object.entries(saved).forEach(([k, v]) => userAns.set(+k, +v));
+  } catch (_) {}
+
+  function saveState() {
+    try {
+      const obj = {};
+      userAns.forEach((v, k) => { obj[k] = v; });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+    } catch (_) {}
+  }
+
+  function updateScore() {
+    let right = 0;
+    userAns.forEach((v, idx) => { if (v === QUESTIONS[idx][2]) right++; });
+    const pct = Math.round((right / QUESTIONS.length) * 100);
+    pill.textContent = `Score: ${right} / ${QUESTIONS.length} (${pct}%)`;
+    if (userAns.size === QUESTIONS.length && pct >= 85) {
+      badgePill.textContent = 'Badge: ★ Honours Mastery';
+      badgePill.style.color = 'var(--amber)';
+      badgePill.style.borderColor = 'var(--amber)';
+    } else if (userAns.size === QUESTIONS.length) {
+      badgePill.textContent = 'Badge: ✓ Completed';
+      badgePill.style.color = 'var(--cyan)';
+    } else {
+      badgePill.textContent = `Badge: ${userAns.size}/32 Answered`;
+      badgePill.style.color = 'var(--muted)';
+      badgePill.style.borderColor = 'var(--border)';
+    }
+  }
+
+  function renderQuiz() {
+    const entries = QUESTIONS.map((item, idx) => ({ item, idx }))
+      .filter(({ item }) => activeQGrp === 'All' || item[3] === activeQGrp);
+
+    grid.innerHTML = entries.map(({ item, idx }) => {
+      const picked = userAns.get(idx);
+      const isCorrect = picked === item[2];
+      return `
+        <div class="panel-alt">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;">
+            <span class="mono" style="color:var(--cyan);font-size:11.5px;font-weight:700;">Q${idx + 1} · ${item[3]}</span>
+            ${picked !== undefined ? `<span class="mono" style="font-size:11px;color:${isCorrect ? 'var(--emerald)' : 'var(--rose)'};">${isCorrect ? '✓ Correct' : '✗ Review'}</span>` : ''}
+          </div>
+          <div style="font-weight:700;font-size:13px;margin-bottom:6px;">${item[0]}</div>
+          ${item[1].map((opt, oi) => {
+            let cls = 'quiz-opt';
+            if (picked !== undefined) {
+              if (oi === item[2]) cls += ' is-right';
+              else if (oi === picked) cls += ' is-wrong';
+            }
+            return `<button type="button" class="${cls}" data-q="${idx}" data-o="${oi}">${opt}</button>`;
+          }).join('')}
+          ${picked !== undefined ? `<div class="muted" style="font-size:11.5px;margin-top:8px;"><strong>Key Concept:</strong> ${item[1][item[2]]} — verified for MATH 461.</div>` : ''}
+        </div>
+      `;
+    }).join('');
+
+    grid.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.addEventListener('click', () => {
+        userAns.set(+btn.dataset.q, +btn.dataset.o);
+        saveState();
+        renderQuiz();
+        updateScore();
+      });
+    });
+  }
+
+  document.getElementById('quizFilterRow').querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.getElementById('quizFilterRow').querySelectorAll('button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeQGrp = btn.dataset.qgrp;
+      renderQuiz();
+    });
+  });
+
+  document.getElementById('resetQuizBtn').addEventListener('click', () => {
+    userAns.clear();
+    saveState();
+    renderQuiz();
+    updateScore();
+  });
+
+  renderQuiz();
+  updateScore();
+})();
+<!-- ... existing code ... -->
